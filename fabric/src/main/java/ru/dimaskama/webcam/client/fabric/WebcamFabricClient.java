@@ -1,6 +1,5 @@
 package ru.dimaskama.webcam.client.fabric;
 
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -12,10 +11,10 @@ import net.fabricmc.fabric.api.client.rendering.v1.IdentifiedLayer;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderStateShard;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.RenderSetup;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.TriState;
+import net.minecraft.resources.Identifier;
 import ru.dimaskama.webcam.client.WebcamClientService;
 import ru.dimaskama.webcam.client.WebcamModClient;
 import ru.dimaskama.webcam.client.fabric.compat.replay.ReplaysCompat;
@@ -57,17 +56,11 @@ public class WebcamFabricClient implements ClientModInitializer {
             }
 
             @Override
-            public RenderType createWebcamRenderType(String name, VertexFormat.Mode mode, ResourceLocation textureId) {
-                return RenderType.create(
-                        name,
-                        DefaultVertexFormat.POSITION_TEX,
-                        mode,
-                        1536,
-                        RenderType.CompositeState.builder()
-                                .setTextureState(new RenderStateShard.TextureStateShard(textureId, TriState.TRUE, false))
-                                .setShaderState(RenderType.POSITION_TEX_SHADER)
-                                .createCompositeState(false)
-                );
+            public RenderType createWebcamRenderType(String name, VertexFormat.Mode mode, Identifier textureId) {
+                RenderSetup setup = RenderSetup.builder(RenderPipelines.POSITION_TEX)
+                        .setTexture(textureId)
+                        .createRenderSetup();
+                return RenderType.create(name, setup);
             }
 
             @Override

@@ -11,7 +11,7 @@ import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.resources.PlayerSkin;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import ru.dimaskama.webcam.WebcamMod;
 import ru.dimaskama.webcam.client.DisplayingVideoManager;
 import ru.dimaskama.webcam.client.KnownSourceClient;
@@ -68,7 +68,7 @@ public class PlayersWebcamsList extends ContainerObjectSelectionList<PlayersWebc
 
     public class Entry extends ContainerObjectSelectionList.Entry<Entry> {
 
-        private static final ResourceLocation UNKNOWN_SPRITE = WebcamMod.id("unknown");
+        private static final Identifier UNKNOWN_SPRITE = WebcamMod.id("unknown");
         private final KnownSourceClient source;
         private final List<AbstractWidget> children = new ArrayList<>();
         private final HideWebcamButton hideButton;
@@ -101,7 +101,7 @@ public class PlayersWebcamsList extends ContainerObjectSelectionList<PlayersWebc
         public void render(GuiGraphics guiGraphics, int index, int y, int x, int entryWidth, int entryHeight, int mouseX, int mouseY, boolean hovered, float delta) {
             guiGraphics.fill(x, y, x + entryWidth - 4, y + entryHeight, 0x33000000);
 
-            ResourceLocation customIcon = source.getCustomIcon();
+            Identifier customIcon = source.getCustomIcon();
             if (customIcon != null) {
                 guiGraphics.blit(RenderType::guiTextured, customIcon, x, y, 0.0F, 0.0F, 32, 32, 32, 32);
             } else {

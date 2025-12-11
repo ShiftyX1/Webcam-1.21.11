@@ -3,7 +3,7 @@ package ru.dimaskama.webcam.client.render;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Camera;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
@@ -28,7 +28,7 @@ public class WebcamWorldRenderer {
         }
     }
 
-    public static void renderImage(Camera camera, PoseStack poseStack, MultiBufferSource consumers, VideoSource.Custom custom, ResourceLocation textureId) {
+    public static void renderImage(Camera camera, PoseStack poseStack, MultiBufferSource consumers, VideoSource.Custom custom, Identifier textureId) {
         Vector3dc pos = custom.getPos();
         Entity cameraEntity = camera.getEntity();
         double maxDistance = custom.getMaxDistance();

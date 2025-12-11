@@ -11,12 +11,16 @@ repositories {
     maven {
         url "https://maven.shedaniel.me/"
     }
+    maven {
+        url "https://jitpack.io"
+    }
+    mavenCentral()
 }
 
 dependencies {
     implementation("org.openpnp:opencv:${opencv_version}")
 
-    implementation("ru.dimaskama:javah264:${javah264_version}")
+    implementation("com.github.DimasKama:JavaH264:${javah264_version}")
 
     modCompileOnly("maven.modrinth:iris:${iris_version}-fabric")
 }

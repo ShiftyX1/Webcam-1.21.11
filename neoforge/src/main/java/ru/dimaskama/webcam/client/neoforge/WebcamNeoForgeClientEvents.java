@@ -1,14 +1,13 @@
 package ru.dimaskama.webcam.client.neoforge;
 
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.RenderStateShard;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.RenderSetup;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.TriState;
+import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -57,17 +56,11 @@ public class WebcamNeoForgeClientEvents {
             }
 
             @Override
-            public RenderType createWebcamRenderType(String name, VertexFormat.Mode mode, ResourceLocation textureId) {
-                return RenderType.create(
-                        name,
-                        DefaultVertexFormat.POSITION_TEX,
-                        mode,
-                        1536,
-                        RenderType.CompositeState.builder()
-                                .setTextureState(new RenderStateShard.TextureStateShard(textureId, TriState.TRUE, false))
-                                .setShaderState(RenderType.POSITION_TEX_SHADER)
-                                .createCompositeState(false)
-                );
+            public RenderType createWebcamRenderType(String name, VertexFormat.Mode mode, Identifier textureId) {
+                RenderSetup setup = RenderSetup.builder(RenderPipelines.POSITION_TEX)
+                        .setTexture(textureId)
+                        .createRenderSetup();
+                return RenderType.create(name, setup);
             }
 
             @Override

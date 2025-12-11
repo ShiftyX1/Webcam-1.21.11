@@ -9,13 +9,13 @@ import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import ru.dimaskama.webcam.WebcamMod;
 import ru.dimaskama.webcam.client.screen.PlayersWebcamsScreen;
 
 public class PlayersWebcamsButton extends AbstractButton {
 
-    private static final ResourceLocation SPRITE = WebcamMod.id("button/manage_players_webcams");
+    private static final Identifier SPRITE = WebcamMod.id("button/manage_players_webcams");
 
     public PlayersWebcamsButton(int x, int y, int width, int height) {
         super(x, y, width, height, Component.translatable("webcam.screen.webcam.manage_players_webcams"));

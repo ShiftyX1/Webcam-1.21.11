@@ -24,6 +24,10 @@ repositories {
         name "KvotheShaed Releases"
         url "https://maven.kvotheshaed.ru/releases"
     }
+    maven {
+        url "https://jitpack.io"
+    }
+    mavenCentral()
 }
 
 dependencies {
@@ -31,7 +35,7 @@ dependencies {
 
     shadow minecraftLibrary("org.openpnp:opencv:${opencv_version}")
 
-    shadow minecraftLibrary("ru.dimaskama:javah264:${javah264_version}")
+    shadow minecraftLibrary("com.github.DimasKama:JavaH264:${javah264_version}")
 
     minecraftLibrary "maven.modrinth:iris:${iris_version}-neoforge"
 }

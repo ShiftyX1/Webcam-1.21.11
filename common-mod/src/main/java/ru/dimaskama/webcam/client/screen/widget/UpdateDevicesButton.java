@@ -8,7 +8,7 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import ru.dimaskama.webcam.WebcamMod;
 import ru.dimaskama.webcam.client.cap.Capturing;
 
@@ -16,7 +16,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class UpdateDevicesButton extends AbstractButton {
 
-    private static final ResourceLocation SPRITE = WebcamMod.id("button/update");
+    private static final Identifier SPRITE = WebcamMod.id("button/update");
     private static CompletableFuture<Void> updateFuture = CompletableFuture.completedFuture(null);
 
     public UpdateDevicesButton(int x, int y, int width, int height) {
